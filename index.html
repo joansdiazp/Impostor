@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de roles ocultos">
+    <title>El Impostor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+
+        <main id="screen-container">
+            <!-- LOBBY -->
+            <section id="screen-lobby" class="screen active">
+                <h1>El Impostor</h1>
+                <h2>Lobby de Jugadores</h2>
+
+                <div class="config-panel">
+                    <label class="config-item">
+                        <span>Puntos para Ganar:</span>
+                        <input type="number" id="inp-points" value="10" min="1" max="50">
+                    </label>
+                    <label class="config-item toggle">
+                        <span>¿Impostores reciben pistas?</span>
+                        <input type="checkbox" id="inp-hints" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="add-player-box">
+                    <input type="text" id="inp-player-name" placeholder="Añadir jugador..." autocomplete="off">
+                    <button id="btn-add-player" class="btn btn-accent">Añadir</button>
+                </div>
+
+                <ul id="player-list"></ul>
+
+                <div class="bottom-action">
+                    <button id="btn-start-game" class="btn" disabled>Comenzar Partida</button>
+                </div>
+            </section>
+
+            <!-- CATEGORY SELECTION -->
+            <section id="screen-category" class="screen">
+                <h2>Selecciona una Categoría</h2>
+                <div id="category-grid" class="grid-container"></div>
+            </section>
+
+            <!-- PASS & PLAY -->
+            <section id="screen-passplay" class="screen center-content">
+                <div id="pass-safe-view" style="width: 100%;">
+                    <h2>¡Pasa el dispositivo a <br><span id="pp-name" class="highlight"></span>!</h2>
+                    <button id="btn-reveal-role" class="btn btn-accent" style="margin-top: 30px;">Soy <span
+                            id="pp-name-btn"></span>, revelar</button>
+                </div>
+                <div id="pass-reveal-view" style="display:none; width: 100%;">
+                    <h2 id="pp-role-title"></h2>
+                    <div id="pp-role-content" class="card"></div>
+                    <button id="btn-hide-role" class="btn" style="margin-top: 30px;">Entendido, ocultar</button>
+                </div>
+            </section>
+
+            <!-- CLUE PHASE -->
+            <section id="screen-clues" class="screen">
+                <h2>Ronda de Pistas</h2>
+                <p class="subtitle">Digitan su pista en orden:</p>
+                <ul id="clue-turn-list"></ul>
+                <div class="bottom-action">
+                    <button id="btn-go-to-voting" class="btn btn-accent">Pasar a Votación</button>
+                </div>
+            </section>
+
+            <!-- VOTING -->
+            <section id="screen-voting" class="screen">
+                <h2>¿A quién acusan?</h2>
+                <div id="voting-grid" class="grid-container"></div>
+            </section>
+
+            <!-- RESOLUTION -->
+            <section id="screen-resolution" class="screen center-content">
+                <div id="resolution-view" style="width: 100%;">
+                    <h2 id="res-title"></h2>
+                    <p id="res-message" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+                    <button id="btn-res-continue" class="btn btn-accent">Continuar</button>
+                </div>
+                <div id="last-chance-view" style="display:none; width: 100%;">
+                    <h2 class="highlight" style="color:var(--impostor-color)">¡Última Oportunidad!</h2>
+                    <p>El Impostor eliminado debe adivinar la palabra:</p>
+                    <div id="last-chance-grid" class="grid-container"></div>
+                </div>
+            </section>
+
+            <!-- SCOREBOARD -->
+            <section id="screen-scoreboard" class="screen">
+                <h1>Puntuaciones</h1>
+                <ul id="scoreboard-list"></ul>
+                <div class="bottom-action">
+                    <button id="btn-next-match" class="btn btn-accent">Siguiente Partida</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
